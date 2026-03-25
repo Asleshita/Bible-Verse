@@ -1,0 +1,3 @@
+MONGODB_URI=mongodb://localhost:27017/sacred-verses
+JWT_SECRET=anylongrandomstringhere123456789
+PORT=5000

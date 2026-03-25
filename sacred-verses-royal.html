@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacred Verses</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:         #c9972b;
+      --gold-bright:  #f0c040;
+      --gold-light:   #e8c46a;
+      --gold-pale:    #f5e9c4;
+      --gold-deep:    #8a6010;
+      --purple:       #3d1f5e;
+      --purple-mid:   #5a2d82;
+      --purple-light: #7b45b0;
+      --crimson:      #7a0d0d;
+      --crimson-mid:  #a01515;
+      --parchment:    #faf4e8;
+      --parchment-dark:#ede0c4;
+      --ink:          #1a1008;
+      --ink-mid:      #2e1f08;
+      --ink-light:    #5a4a2f;
+      --shadow:       rgba(0,0,0,0.6);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0d0906;
+      min-height: 100vh;
+      font-family: 'EB Garamond', serif;
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ══ Rich layered background ══ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 10%, rgba(61,31,94,0.45) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(122,13,13,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,151,43,0.06) 0%, transparent 70%),
+        #0d0906;
+    }
+
+    /* ══ Subtle noise texture overlay ══ */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ══ Gold dust particles ══ */
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--gold-bright);
+      border-radius: 50%;
+      opacity: 0;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+    }
+
+    /* ══ Page wrapper ══ */
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* ══ Royal top border ══ */
+    .royal-border-top {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--gold-deep) 10%,
+        var(--gold-bright) 30%,
+        var(--gold) 50%,
+        var(--gold-bright) 70%,
+        var(--gold-deep) 90%,
+        transparent 100%
+      );
+      margin-bottom: 0;
+      position: relative;
+    }
+    .royal-border-top::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent, rgba(240,192,64,0.4), transparent
+      );
+      margin-top: 3px;
+    }
+
+    /* ══ HEADER ══ */
+    header {
+      text-align: center;
+      padding: 52px 20px 40px;
+      animation: fadeDown 1.2s cubic-bezier(0.22,1,0.36,1) both;
+      position: relative;
+    }
+
+    .crown-icon {
+      font-size: 2.4rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      text-shadow: 0 0 30px rgba(240,192,64,0.6);
+      animation: glowPulse 3s ease-in-out infinite;
+      display: block;
+      letter-spacing: 0.1em;
+    }
+    @keyframes glowPulse {
+      0%,100% { text-shadow: 0 0 20px rgba(240,192,64,0.5); }
+      50%      { text-shadow: 0 0 50px rgba(240,192,64,0.9), 0 0 80px rgba(240,192,64,0.3); }
+    }
+
+    .header-ornament-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ornament-gem {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(201,151,43,0.7);
+    }
+    .ornament-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .ornament-cross {
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      text-shadow: 0 0 12px rgba(240,192,64,0.7);
+    }
+
+    header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      color: transparent;
+      background: linear-gradient(180deg,
+        #fff8e7 0%,
+        var(--gold-bright) 25%,
+        var(--gold) 50%,
+        var(--gold-deep) 75%,
+        #3d2800 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 4px 20px rgba(201,151,43,0.5));
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+      position: relative;
+    }
+
+    /* Shimmer sweep on h1 */
+    header h1::after {
+      content: 'Sacred Verses';
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg,
+        transparent 40%,
+        rgba(255,255,255,0.35) 50%,
+        transparent 60%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%,100% { background-position: -200% center; }
+      50%      { background-position: 300% center; }
+    }
+
+    header p.subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: rgba(232,196,106,0.55);
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+
+    /* ══ Royal divider ══ */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 22px auto;
+      max-width: 480px;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      position: relative;
+    }
+    .divider-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+    }
+    .divider-diamond {
+      width: 7px; height: 7px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(240,192,64,0.6);
+    }
+    .divider-diamond.sm {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      box-shadow: none;
+    }
+
+    /* ══ DAILY VERSE ══ */
+    .daily-card {
+      background: linear-gradient(145deg, #261608 0%, #180f04 60%, #1f1508 100%);
+      border: 1px solid var(--gold-deep);
+      border-radius: 2px;
+      padding: 0;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+      box-shadow:
+        0 0 0 1px rgba(201,151,43,0.08),
+        0 0 0 4px rgba(0,0,0,0.6),
+        0 0 0 5px rgba(201,151,43,0.12),
+        0 16px 60px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(240,192,64,0.15);
+    }
+
+    /* Corner ornaments */
+    .daily-card::before,
+    .daily-card::after {
+      content: '';
+      position: absolute;
+      width: 40px; height: 40px;
+      pointer-events: none;
+    }
+    .daily-card::before {
+      top: 0; left: 0;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+    }
+    .daily-card::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+    .daily-corner-tr, .daily-corner-bl {
+      position: absolute;
+      width: 40px; height: 40px;
+      pointer-events: none;
+    }
+    .daily-corner-tr { top: 0; right: 0; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .daily-corner-bl { bottom: 0; left: 0; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+
+    /* Radial glow background */
+    .daily-glow {
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,151,43,0.1) 0%, transparent 70%);
+      pointer-events: none;
+      animation: roamGlow 8s ease-in-out infinite alternate;
+    }
+    @keyframes roamGlow {
+      from { transform: translate(0,0); }
+      to   { transform: translate(60px, 40px); }
+    }
+
+    .daily-inner {
+      padding: 38px 44px 34px;
+      position: relative;
+    }
+
+    .daily-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .daily-label::before { content: '✦ ✦ ✦'; font-size: 0.5rem; letter-spacing: 0.3em; opacity: 0.5; }
+
+    .daily-text {
+      font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+      line-height: 1.75;
+      color: var(--parchment);
+      font-style: italic;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .daily-ref {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+    }
+
+    .daily-refresh {
+      position: absolute;
+      top: 22px; right: 26px;
+      background: linear-gradient(135deg, rgba(201,151,43,0.1), rgba(201,151,43,0.05));
+      border: 1px solid rgba(201,151,43,0.45);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.18em;
+      padding: 7px 16px;
+      cursor: pointer;
+      border-radius: 1px;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(240,192,64,0.1);
+    }
+    .daily-refresh:hover {
+      background: linear-gradient(135deg, rgba(201,151,43,0.22), rgba(201,151,43,0.12));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(201,151,43,0.25), inset 0 1px 0 rgba(240,192,64,0.2);
+    }
+
+    /* ══ Horizontal rule with seal ══ */
+    .royal-rule {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 0 0 36px;
+    }
+    .royal-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,151,43,0.3), transparent);
+    }
+    .royal-rule-seal {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,151,43,0.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin: 0 16px;
+      background: radial-gradient(circle, rgba(201,151,43,0.1) 0%, transparent 70%);
+      box-shadow: 0 0 12px rgba(201,151,43,0.2);
+      flex-shrink: 0;
+    }
+
+    /* ══ Controls ══ */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+      animation: fadeUp 1s 0.6s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .search-wrap {
+      flex: 1; min-width: 220px;
+      position: relative;
+    }
+    .search-wrap::before {
+      content: '✦';
+      position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold); font-size: 0.65rem;
+      pointer-events: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: rgba(201,151,43,0.04);
+      border: 1px solid rgba(201,151,43,0.28);
+      color: var(--parchment);
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      padding: 11px 16px 11px 38px;
+      border-radius: 1px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+    }
+    input[type="text"]::placeholder { color: rgba(245,233,196,0.25); font-style: italic; }
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.3), 0 0 16px rgba(201,151,43,0.2);
+    }
+
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tag-btn {
+      background: rgba(201,151,43,0.05);
+      border: 1px solid rgba(201,151,43,0.25);
+      color: rgba(232,196,106,0.6);
+      font-family: 'Cinzel', serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      padding: 8px 16px;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+    .tag-btn:hover, .tag-btn.active {
+      background: linear-gradient(135deg, rgba(201,151,43,0.2), rgba(201,151,43,0.1));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(201,151,43,0.2);
+    }
+
+    /* ══ Verse Grid ══ */
+    .verse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+      animation: fadeUp 1s 0.8s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .verse-card {
+      background: linear-gradient(160deg, #221509 0%, #160e04 100%);
+      border: 1px solid rgba(201,151,43,0.2);
+      border-radius: 2px;
+      padding: 30px 28px 22px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    /* Card corner accents */
+    .verse-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 22px; height: 22px;
+      border-top: 1px solid rgba(201,151,43,0.5);
+      border-left: 1px solid rgba(201,151,43,0.5);
+      pointer-events: none;
+      transition: width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    .verse-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 22px; height: 22px;
+      border-bottom: 1px solid rgba(201,151,43,0.5);
+      border-right: 1px solid rgba(201,151,43,0.5);
+      pointer-events: none;
+      transition: width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    .verse-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,151,43,0.55);
+      box-shadow:
+        0 16px 40px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(201,151,43,0.08),
+        0 0 30px rgba(201,151,43,0.08);
+    }
+    .verse-card:hover::before { width: 36px; height: 36px; border-color: var(--gold); }
+    .verse-card:hover::after  { width: 36px; height: 36px; border-color: var(--gold); }
+
+    /* Opening quote glyph */
+    .verse-quote-mark {
+      position: absolute;
+      top: 6px; left: 14px;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(201,151,43,0.07);
+      font-family: 'EB Garamond', serif;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .verse-category {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verse-category::before { content: '✦'; font-size: 0.45rem; opacity: 0.6; }
+
+    .verse-text {
+      font-size: 1.08rem;
+      line-height: 1.78;
+      color: var(--parchment-dark);
+      font-style: italic;
+      flex: 1;
+    }
+
+    .verse-ref {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      border-top: 1px solid rgba(201,151,43,0.12);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-btn {
+      background: none; border: none;
+      color: rgba(201,151,43,0.35);
+      cursor: pointer; font-size: 0.85rem;
+      transition: color 0.2s, text-shadow 0.2s;
+      padding: 3px 6px;
+    }
+    .copy-btn:hover { color: var(--gold); text-shadow: 0 0 8px rgba(201,151,43,0.5); }
+    .copy-btn.copied { color: #7dd87d; }
+
+    /* ══ No results ══ */
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      color: rgba(232,196,106,0.3);
+      font-style: italic;
+      font-size: 1.1rem;
+      padding: 60px 0;
+    }
+
+    /* ══ MODAL ══ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.82);
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      animation: fadeIn 0.25s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal {
+      background: linear-gradient(145deg, #2a1a08, #160e04 60%, #1e1408);
+      border: 1px solid var(--gold-deep);
+      border-radius: 2px;
+      padding: 0;
+      max-width: 580px; width: 100%;
+      position: relative;
+      box-shadow:
+        0 0 0 1px rgba(201,151,43,0.06),
+        0 0 0 5px rgba(0,0,0,0.5),
+        0 0 0 6px rgba(201,151,43,0.1),
+        0 32px 100px rgba(0,0,0,0.8);
+      animation: scaleIn 0.35s cubic-bezier(0.22,1,0.36,1);
+      overflow: hidden;
+    }
+
+    /* Modal corner ornaments */
+    .modal-corner { position: absolute; width: 52px; height: 52px; pointer-events: none; }
+    .modal-corner.tl { top: 0; left: 0;  border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .modal-corner.tr { top: 0; right: 0; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .modal-corner.bl { bottom: 0; left: 0;  border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .modal-corner.br { bottom: 0; right: 0; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+    /* Modal top band */
+    .modal-band {
+      height: 4px;
+      background: linear-gradient(90deg,
+        var(--purple) 0%, var(--gold-deep) 30%, var(--gold-bright) 50%, var(--gold-deep) 70%, var(--crimson) 100%
+      );
+    }
+
+    .modal-inner { padding: 40px 48px 36px; }
+
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 22px;
+      background: none; border: none;
+      color: rgba(201,151,43,0.4);
+      font-size: 1.3rem; cursor: pointer;
+      line-height: 1; transition: color 0.2s, text-shadow 0.2s;
+    }
+    .modal-close:hover {
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(201,151,43,0.5);
+    }
+
+    .modal-category {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.38em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .modal-category::before, .modal-category::after {
+      content: '✦';
+      font-size: 0.5rem; opacity: 0.5;
+    }
+
+    .modal-text {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      line-height: 1.8;
+      color: var(--parchment);
+      font-style: italic;
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    .modal-ref {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      margin-bottom: 30px;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,151,43,0.3), transparent);
+      margin-bottom: 24px;
+    }
+
+    .modal-actions { display: flex; gap: 12px; }
+
+    .modal-btn {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(201,151,43,0.1), rgba(201,151,43,0.05));
+      border: 1px solid rgba(201,151,43,0.35);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      padding: 11px 10px;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(240,192,64,0.08);
+    }
+    .modal-btn:hover {
+      background: linear-gradient(135deg, rgba(201,151,43,0.22), rgba(201,151,43,0.12));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(201,151,43,0.2), inset 0 1px 0 rgba(240,192,64,0.15);
+    }
+    .modal-btn.copied { color: #7dd87d; border-color: #7dd87d; box-shadow: 0 0 12px rgba(125,216,125,0.15); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      color: rgba(201,151,43,0.25);
+      font-size: 0.75rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.25em;
+    }
+
+    /* ══ Animations ══ */
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(28px);  } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+    @keyframes scaleIn  { from { opacity:0; transform:scale(0.92); } to { opacity:1; transform:scale(1); } }
+    .card-enter { animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+
+    @media (max-width: 600px) {
+      .daily-inner { padding: 28px 22px; }
+      .modal-inner  { padding: 30px 22px 26px; }
+      .modal-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Gold dust particles -->
+<div class="particles" id="particles"></div>
+
+<div class="royal-border-top"></div>
+
+<div class="page">
+
+  <!-- ══ Header ══ -->
+  <header>
+    <span class="crown-icon">♛</span>
+    <div class="header-ornament-row">
+      <div class="ornament-gem"></div>
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✞</span>
+      <div class="ornament-line"></div>
+      <div class="ornament-gem"></div>
+    </div>
+    <h1>Sacred Verses</h1>
+    <p class="subtitle">The Living Word of God</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-center">
+        <div class="divider-diamond sm"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-diamond sm"></div>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+  </header>
+
+  <!-- ══ Daily Verse ══ -->
+  <div class="daily-card" id="daily-card">
+    <div class="daily-corner-tr"></div>
+    <div class="daily-corner-bl"></div>
+    <div class="daily-glow"></div>
+    <div class="daily-inner">
+      <div class="daily-label">Verse of the Moment</div>
+      <button class="daily-refresh" onclick="refreshDaily()">✦ New Verse</button>
+      <div class="daily-text" id="daily-text"></div>
+      <div class="daily-ref" id="daily-ref"></div>
+    </div>
+  </div>
+
+  <!-- ══ Controls ══ -->
+  <div class="controls">
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Search the scriptures…" oninput="renderGrid()" />
+    </div>
+    <div class="filter-row" id="filter-row"></div>
+  </div>
+
+  <!-- ══ Verse Grid ══ -->
+  <div class="verse-grid" id="verse-grid"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="divider" style="margin-bottom:18px;">
+      <div class="divider-line"></div>
+      <div class="divider-center">
+        <div class="divider-diamond sm"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-diamond sm"></div>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+    All scripture is God-breathed &nbsp;✦&nbsp; 2 Timothy 3:16
+  </footer>
+</div>
+
+<!-- ══ Modal ══ -->
+<div class="modal-overlay" id="modal" style="display:none;" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-corner tl"></div>
+    <div class="modal-corner tr"></div>
+    <div class="modal-corner bl"></div>
+    <div class="modal-corner br"></div>
+    <div class="modal-band"></div>
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-inner">
+      <div class="modal-category" id="modal-category"></div>
+      <div class="modal-text" id="modal-text"></div>
+      <div class="modal-ref" id="modal-ref"></div>
+      <div class="modal-divider"></div>
+      <div class="modal-actions">
+        <button class="modal-btn" id="modal-copy-btn" onclick="copyModal()">⧉ &nbsp;Copy Verse</button>
+        <button class="modal-btn" onclick="closeModalDirect()">✕ &nbsp;Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Spawn particles ── */
+(function spawnParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 2 + 1;
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${size}px; height: ${size}px;
+      animation-duration: ${12 + Math.random()*18}s;
+      animation-delay: ${-Math.random()*20}s;
+      opacity: ${Math.random()*0.4 + 0.1};
+    `;
+    container.appendChild(p);
+  }
+})();
+
+const VERSES = [
+  { ref:"Jeremiah 29:11",    text:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", category:"Hope" },
+  { ref:"Romans 15:13",      text:"May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.", category:"Hope" },
+  { ref:"Isaiah 40:31",      text:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.", category:"Hope" },
+  { ref:"Psalm 62:5",        text:"Yes, my soul, find rest in God; my hope comes from him.", category:"Hope" },
+  { ref:"John 3:16",         text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.", category:"Love" },
+  { ref:"1 Corinthians 13:4–5", text:"Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking.", category:"Love" },
+  { ref:"1 John 4:19",       text:"We love because he first loved us.", category:"Love" },
+  { ref:"Romans 8:38–39",    text:"For I am convinced that neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God.", category:"Love" },
+  { ref:"Song of Solomon 8:7", text:"Many waters cannot quench love; rivers cannot sweep it away.", category:"Love" },
+  { ref:"Philippians 4:13",  text:"I can do all this through him who gives me strength.", category:"Strength" },
+  { ref:"Isaiah 41:10",      text:"So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.", category:"Strength" },
+  { ref:"Psalm 46:1",        text:"God is our refuge and strength, an ever-present help in trouble.", category:"Strength" },
+  { ref:"Joshua 1:9",        text:"Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.", category:"Strength" },
+  { ref:"2 Corinthians 12:9",text:"But he said to me, My grace is sufficient for you, for my power is made perfect in weakness.", category:"Strength" },
+  { ref:"John 14:27",        text:"Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.", category:"Peace" },
+  { ref:"Philippians 4:7",   text:"And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.", category:"Peace" },
+  { ref:"Isaiah 26:3",       text:"You will keep in perfect peace those whose minds are steadfast, because they trust in you.", category:"Peace" },
+  { ref:"Psalm 23:1–2",      text:"The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters.", category:"Peace" },
+  { ref:"Hebrews 11:1",      text:"Now faith is confidence in what we hope for and assurance about what we do not see.", category:"Faith" },
+  { ref:"Mark 11:24",        text:"Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours.", category:"Faith" },
+  { ref:"Matthew 17:20",     text:"Truly I tell you, if you have faith as small as a mustard seed, you can say to this mountain, Move from here to there, and it will move.", category:"Faith" },
+  { ref:"Proverbs 3:5–6",    text:"Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.", category:"Faith" },
+  { ref:"James 1:5",         text:"If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.", category:"Wisdom" },
+  { ref:"Proverbs 4:7",      text:"The beginning of wisdom is this: Get wisdom, and whatever you get, get insight.", category:"Wisdom" },
+  { ref:"Psalm 111:10",      text:"The fear of the Lord is the beginning of wisdom; all who follow his precepts have good understanding.", category:"Wisdom" },
+  { ref:"Proverbs 1:7",      text:"The fear of the Lord is the beginning of knowledge, but fools despise wisdom and instruction.", category:"Wisdom" },
+  { ref:"1 Thessalonians 5:16–18", text:"Rejoice always, pray continually, give thanks in all circumstances; for this is God's will for you in Christ Jesus.", category:"Gratitude" },
+  { ref:"Psalm 100:4",       text:"Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name.", category:"Gratitude" },
+  { ref:"Colossians 3:17",   text:"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him.", category:"Gratitude" },
+  { ref:"Matthew 5:4",       text:"Blessed are those who mourn, for they will be comforted.", category:"Comfort" },
+  { ref:"Psalm 34:18",       text:"The Lord is close to the brokenhearted and saves those who are crushed in spirit.", category:"Comfort" },
+  { ref:"2 Corinthians 1:3–4", text:"Praise be to the God and Father of our Lord Jesus Christ, the Father of compassion and the God of all comfort, who comforts us in all our troubles.", category:"Comfort" },
+  { ref:"Revelation 21:4",   text:"He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.", category:"Comfort" },
+];
+
+const CATEGORIES = ["All", ...new Set(VERSES.map(v => v.category))];
+let activeCategory = "All";
+let dailyIdx = Math.floor(Math.random() * VERSES.length);
+let modalVerse = null;
+
+function renderFilters() {
+  document.getElementById("filter-row").innerHTML = CATEGORIES.map(c =>
+    `<button class="tag-btn${c===activeCategory?' active':''}" onclick="setCategory('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderFilters();
+  renderGrid();
+}
+
+function renderGrid() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const grid = document.getElementById("verse-grid");
+  const filtered = VERSES.filter(v => {
+    const catOk = activeCategory === "All" || v.category === activeCategory;
+    const qOk = !q || v.text.toLowerCase().includes(q) || v.ref.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="no-results"><em>No verses found. Try a different search.</em></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((v, i) => `
+    <div class="verse-card card-enter" style="animation-delay:${i*0.05}s" onclick="openModal(${VERSES.indexOf(v)})">
+      <div class="verse-quote-mark">"</div>
+      <div class="verse-category">${v.category}</div>
+      <div class="verse-text">${v.text}</div>
+      <div class="verse-ref">
+        <span>${v.ref}</span>
+        <button class="copy-btn" title="Copy" onclick="event.stopPropagation();copyVerse(this,'${v.ref}',\`${v.text.replace(/`/g,"'")}\`)">⧉</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function refreshDaily() {
+  let next;
+  do { next = Math.floor(Math.random() * VERSES.length); } while (next === dailyIdx);
+  dailyIdx = next;
+  setDaily();
+}
+
+function setDaily() {
+  const v = VERSES[dailyIdx];
+  const card = document.getElementById("daily-card");
+  card.style.opacity = 0;
+  setTimeout(() => {
+    document.getElementById("daily-text").textContent = v.text;
+    document.getElementById("daily-ref").textContent = "— " + v.ref;
+    card.style.transition = "opacity 0.6s ease";
+    card.style.opacity = 1;
+  }, 280);
+}
+
+async function copyVerse(btn, ref, text) {
+  await navigator.clipboard.writeText(`"${text}" — ${ref}`);
+  btn.textContent = "✓"; btn.classList.add("copied");
+  setTimeout(() => { btn.textContent = "⧉"; btn.classList.remove("copied"); }, 2000);
+}
+
+async function copyModal() {
+  if (!modalVerse) return;
+  await navigator.clipboard.writeText(`"${modalVerse.text}" — ${modalVerse.ref}`);
+  const btn = document.getElementById("modal-copy-btn");
+  btn.textContent = "✓ Copied!"; btn.classList.add("copied");
+  setTimeout(() => { btn.textContent = "⧉ \u00a0Copy Verse"; btn.classList.remove("copied"); }, 2000);
+}
+
+function openModal(idx) {
+  modalVerse = VERSES[idx];
+  document.getElementById("modal-category").textContent = modalVerse.category;
+  document.getElementById("modal-text").textContent = modalVerse.text;
+  document.getElementById("modal-ref").textContent = "— " + modalVerse.ref;
+  document.getElementById("modal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(e) { if (e.target === document.getElementById("modal")) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById("modal").style.display = "none";
+  document.body.style.overflow = "";
+  modalVerse = null;
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModalDirect(); });
+
+renderFilters();
+setDaily();
+renderGrid();
+</script>
+</body>
+</html>

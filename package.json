@@ -1,0 +1,12 @@
+# Copy this file to ".env" and fill in your values
+# ─────────────────────────────────────────────────
+
+# Your MongoDB connection string from mongodb.com
+MONGODB_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/sacred-verses
+
+# A long random secret string for signing login tokens
+# You can generate one here: https://randomkeygen.com/
+JWT_SECRET=change_this_to_a_long_random_secret_string_123456
+
+# Port the server will run on
+PORT=5000
